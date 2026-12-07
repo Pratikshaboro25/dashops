@@ -1,15 +1,21 @@
 # DashOps
 
-**Live app:** https://dashops-phi.vercel.app
+**City Expansion & Operations Intelligence for Hyperlocal Fashion Commerce**
 
-DashOps is a decision-support tool I built for the Program Manager role at COYU Dash. It looks at six cities and answers one question for each: **Scale, Fix, Launch or Hold?**
+**Live Dashboard:** https://dashops-phi.vercel.app
 
-- **Existing retail markets** (Delhi NCR, Mumbai, Bengaluru) are judged on operations and profit. Are KPIs on target? Is the city making money?
-- **Expansion candidates** (Hyderabad, Pune, Kolkata) are judged in a fixed order: evidence quality, opportunity score, unit economics, then whether 60-minute delivery is feasible.
+I built DashOps to explore two business problems that interested me while learning about COYU Dash: how to improve operations in existing markets and how to identify the next city for expansion.
 
-Every decision comes from documented rules applied to the data, and changes when the inputs change. "Launch" means a city is **eligible for launch validation**. It starts a 90-day plan whose day-15 go/no-go gate needs verified evidence before any market entry.
+Having co-founded BulkEase and worked in e-commerce operations at LittleBox India, I wanted to understand how similar operational and expansion decisions could be approached at a larger scale.
 
-> **Independent portfolio project, not an official COYU assignment.** All operations data, city indicators and evidence profiles are simulated, and targets and thresholds are my illustrative assumptions. Public facts about COYU and competitors are linked to their sources (accessed 7 Dec 2026) and have not been confirmed by COYU.
+DashOps evaluates six cities and recommends one of four actions: **Scale, Fix, Launch or Hold**.
+
+- **Existing markets** (Delhi NCR, Mumbai and Bengaluru) are evaluated on operational performance and profitability.
+- **Expansion candidates** (Hyderabad, Pune and Kolkata) are evaluated on evidence quality, market opportunity, unit economics and delivery feasibility.
+
+The recommendations update as business assumptions change. A Launch recommendation indicates eligibility for further validation, not immediate market entry.
+
+> All operating data is simulated. Publicly available market information is linked to its respective sources. This is an independent portfolio project, not a COYU assignment.
 
 ## Dashboard preview
 
@@ -17,34 +23,36 @@ All figures shown are from the simulated scenario.
 
 ### Executive overview
 
-<img width="2880" height="2212" alt="executive-overview" src="https://github.com/user-attachments/assets/ae691a92-f063-4cf2-b070-7a709ce23aa5" />
+<img width="2880" height="2212" alt="executive-overview" src="https://github.com/user-attachments/assets/52ebb09f-1140-439c-adb7-0e6cb6eb37db" />
 
 
 *Where should leadership focus this week? One view of every city's decision (Scale, Fix, Launch or Hold), network profit, open critical alerts and which candidate is ready for validation.*
 
 ### City expansion tracker
 
-<img width="2880" height="1520" alt="city-expansion" src="https://github.com/user-attachments/assets/60aafba6-3362-4114-9752-173e8e73ef25" />
+<img width="2880" height="1520" alt="city-expansion" src="https://github.com/user-attachments/assets/b2e1de30-aae9-4f01-bad4-c86305e7086f" />
 
 
 *Which city should we open next? Candidates are ranked on a weighted opportunity score, and each score is checked against how much reliable evidence supports it. A high score on weak evidence is held back, not launched.*
 
 ### Operations dashboard
 
-<img width="2880" height="2130" alt="operations-dashboard" src="https://github.com/user-attachments/assets/a6e77b2f-8c1d-4787-93f9-b31be322d448" />
+<img width="2880" height="2130" alt="operations-dashboard" src="https://github.com/user-attachments/assets/1de63114-51ea-4bfa-a836-76abe23717ea" />
 
 
 *What needs fixing in the cities we already run? Daily KPIs against target, with each breach turned into an alert that shows the likely cause, a suggested owner and the estimated monthly impact of fixing it.*
 
 ### Unit economics
 
-<img width="2880" height="3592" alt="unit-economics" src="https://github.com/user-attachments/assets/837907d3-5abf-4e4c-a4a3-69b003786852" />
+<img width="2880" height="3592" alt="unit-economics" src="https://github.com/user-attachments/assets/68f8ff31-af2e-4cdb-8478-e355a0e61e24" />
+
 
 *Is a city worth fixing, and does fixing it beat launching somewhere new? Per-order and monthly profit under best, base and worst cases, the gain from each improvement lever, and a side-by-side of fixing Mumbai against launching Hyderabad over 12 and 36 months.*
 
 ### 90-day execution plan
 
-<img width="2880" height="1900" alt="90-day-plan" src="https://github.com/user-attachments/assets/5b778c49-49c1-4ea6-99a1-d31496c6e4e1" />
+![Uploading 90-day-plan.png…]()
+
 
 *How would a launch actually run? A validation-first plan with owners, dependencies and a day-15 go/no-go gate, so the company commits to a city only after the market has been tested.*
 
@@ -78,17 +86,6 @@ npm run build    # production build in dist/
 
 Inputs you change are saved in your browser (localStorage). "Reset all data" in the sidebar restores the original data.
 
-## Project structure
-
-```
-src/data/       sourced.ts (public facts + links) · assumptions.ts · synthetic.ts (simulated data)
-src/lib/        calculation engines: scoring, confidence, delivery, economics, ops, decisions, playbook
-src/pages/      one file per page
-src/test/       unit, reconciliation and regression tests
-docs/           formulas, data dictionary, test cases, audit report, deployment and smoke test
-e2e/            browser audit and production check scripts (Playwright)
-```
-
 ## Documentation
 
 - [Formulas](docs/FORMULAS.md): every calculation and why it works that way
@@ -98,12 +95,9 @@ e2e/            browser audit and production check scripts (Playwright)
 
 ## Limitations
 
-- All operations data and city indicators are simulated. Verified evidence confidence is 0% for every candidate until real sources are added on the City expansion page.
-- The simulated city profiles (rider counts, costs, volumes) were calibrated so the demo scenario is internally consistent and exercises every decision path. The six decisions show how the method works; they are not real-world recommendations for COYU.
-- The app checks that a source link is well-formed, not that the page exists or supports the value.
-- The "today" date is fixed at 7 Dec 2026 so the demo behaves the same on every visit.
-- Saved changes live in one browser only. They are not shared between devices or people.
-- Map tiles (OpenStreetMap) and the Inter font load from external services. If they are blocked, the map area stays blank and a system font is used. Everything else works.
+- **Simulated data.** All operations data and city indicators are simulated, and the city profiles were calibrated so the scenario exercises every decision path. The six decisions show how the method works; they are not real recommendations for COYU. Verified evidence confidence stays at 0% until real sources are added.
+- **Source checks.** The app checks that a source link is well-formed, not that the page supports the value.
+- **Demo setup.** The date is fixed at 7 Dec 2026, and saved changes stay in one browser. The map and font load from external services; if those are blocked, the map is blank and everything else still works.
 
 ---
 Built by [Pratiksha Boro](https://github.com/Pratikshaboro25)
