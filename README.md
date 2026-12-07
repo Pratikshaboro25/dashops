@@ -69,4 +69,4 @@ e2e/            browser audit and production check scripts (Playwright)
 - Map tiles (OpenStreetMap) and the Inter font load from external services. If they are blocked, the map area stays blank and a system font is used. Everything else works.
 
 ---
-Built by [Pratiksha Boro](https://github.com/Pratikshaboro25) · React, TypeScript, Vite, Tailwind CSS, Recharts, Leaflet, Zustand, Vitest
+Built by [Pratiksha Boro](https://github.com/Pratikshaboro25)
