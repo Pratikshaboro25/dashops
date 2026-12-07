@@ -68,6 +68,5 @@ e2e/            browser audit and production check scripts (Playwright)
 - Saved changes live in one browser only. They are not shared between devices or people.
 - Map tiles (OpenStreetMap) and the Inter font load from external services. If they are blocked, the map area stays blank and a system font is used. Everything else works.
 
-## Built with
-
-React, TypeScript, Vite, Tailwind CSS, shadcn/ui-style components (Radix), Recharts, Leaflet, Zustand, Vitest.
+---
+Built by [Pratiksha Boro](https://github.com/Pratikshaboro25) · React, TypeScript, Vite, Tailwind CSS, Recharts, Leaflet, Zustand, Vitest
