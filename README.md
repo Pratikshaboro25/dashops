@@ -51,7 +51,9 @@ All figures shown are from the simulated scenario.
 
 ### 90-day execution plan
 
+
 ![Uploading 90-day-plan.png…]()
+
 
 
 *How would a launch actually run? A validation-first plan with owners, dependencies and a day-15 go/no-go gate, so the company commits to a city only after the market has been tested.*
