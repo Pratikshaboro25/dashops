@@ -11,6 +11,43 @@ Every decision comes from documented rules applied to the data, and changes when
 
 > **Independent portfolio project, not an official COYU assignment.** All operations data, city indicators and evidence profiles are simulated, and targets and thresholds are my illustrative assumptions. Public facts about COYU and competitors are linked to their sources (accessed 7 Dec 2026) and have not been confirmed by COYU.
 
+## Dashboard preview
+
+All figures shown are from the simulated scenario.
+
+### Executive overview
+
+<img width="2880" height="2212" alt="executive-overview" src="https://github.com/user-attachments/assets/ae691a92-f063-4cf2-b070-7a709ce23aa5" />
+
+
+*Where should leadership focus this week? One view of every city's decision (Scale, Fix, Launch or Hold), network profit, open critical alerts and which candidate is ready for validation.*
+
+### City expansion tracker
+
+<img width="2880" height="1520" alt="city-expansion" src="https://github.com/user-attachments/assets/60aafba6-3362-4114-9752-173e8e73ef25" />
+
+
+*Which city should we open next? Candidates are ranked on a weighted opportunity score, and each score is checked against how much reliable evidence supports it. A high score on weak evidence is held back, not launched.*
+
+### Operations dashboard
+
+<img width="2880" height="2130" alt="operations-dashboard" src="https://github.com/user-attachments/assets/a6e77b2f-8c1d-4787-93f9-b31be322d448" />
+
+
+*What needs fixing in the cities we already run? Daily KPIs against target, with each breach turned into an alert that shows the likely cause, a suggested owner and the estimated monthly impact of fixing it.*
+
+### Unit economics
+
+<img width="2880" height="3592" alt="unit-economics" src="https://github.com/user-attachments/assets/837907d3-5abf-4e4c-a4a3-69b003786852" />
+
+*Is a city worth fixing, and does fixing it beat launching somewhere new? Per-order and monthly profit under best, base and worst cases, the gain from each improvement lever, and a side-by-side of fixing Mumbai against launching Hyderabad over 12 and 36 months.*
+
+### 90-day execution plan
+
+<img width="2880" height="1900" alt="90-day-plan" src="https://github.com/user-attachments/assets/5b778c49-49c1-4ea6-99a1-d31496c6e4e1" />
+
+*How would a launch actually run? A validation-first plan with owners, dependencies and a day-15 go/no-go gate, so the company commits to a city only after the market has been tested.*
+
 ## What's in it
 
 | Page | Purpose |
