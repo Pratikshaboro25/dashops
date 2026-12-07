@@ -1,0 +1,121 @@
+{
+"passed": 116,
+"failed": 0
+}
+PASS | Navigation | Sidebar → Overview | Overview
+PASS | Navigation | Sidebar → Market presence | Market presence
+PASS | Navigation | Sidebar → City expansion | City expansion engine
+PASS | Navigation | Sidebar → Operations | Operations command centre
+PASS | Navigation | Sidebar → Delivery feasibility | 60-minute delivery feasibility
+PASS | Navigation | Sidebar → Profitability | Profitability simulator
+PASS | Navigation | Sidebar → Competitors | Competitor intelligence
+PASS | Navigation | Sidebar → Decisions | Scale, Fix, Launch or Hold
+PASS | Navigation | Sidebar → Launch playbook | 90-day launch playbook
+PASS | Navigation | Sidebar → Targets & data | Targets & data
+PASS | Navigation | Unknown route falls back to Overview | 
+PASS | Navigation | Overview link "See the checks" | Scale, Fix, Launch or Hold
+PASS | Navigation | Overview link "Resolve" | Operations command centre
+PASS | Navigation | Overview link "Start validating" | 90-day launch playbook
+PASS | Navigation | Overview link "Close evidence gaps" | City expansion engine
+PASS | Overview | Scatter shows city labels | 40; 55; 70; 85; 100; Opportunity score; 0; 25; 50; 75; 100; Demo confidence %; Hyderabad (87, 89%); Pune (81, 70%); Kolkata (67, 39%)
+PASS | Overview | Launch shown as eligibility for validation | 
+PASS | Overview | Quantified upside shown | 
+PASS | Market presence | All presence/status dropdowns render (incl. separate Dash status) | 36 dropdowns
+PASS | Market presence | Dropdown edit saves | 
+PASS | Market presence | Last-checked date edit saves | 
+PASS | Market presence | Retail = Yes reclassifies city as Existing | 
+PASS | Market presence | All pages render with Pune reclassified | 
+PASS | Market presence | Reclassified city with no data → Hold | 
+PASS | Market presence | CSV export: presence tracker | dashops-market-presence.csv: 6 rows, 11 columns
+PASS | Market presence | Source links present | 5 links
+PASS | Expansion | Slider moves weight; total shows 101% warning | 
+PASS | Expansion | Invalid weights hide scores | 
+PASS | Expansion | Weights back to 100% | 
+PASS | Expansion | Ranking changes with weights (cost-only → Kolkata first) | Strong: Operating costs (87/100)
+PASS | Expansion | Weight reset restores ranking | 
+PASS | Expansion | Evidence edit without a link changes demo confidence only | Verified confidence 0% · demo confidence 39% → Verified confidence 0% · demo confidence 64%
+PASS | Expansion | Indicator value edit changes score | value set to 90
+PASS | Expansion | Risks column shown | 
+PASS | Expansion | CSV export: ranking | dashops-expansion-ranking.csv: 3 rows, 16 columns
+PASS | Expansion | Map container renders | 
+PASS | Operations | Default window = decision window (14 days) | 
+PASS | Operations | Date range filter changes period text | 
+PASS | Operations | Location filter limits to one location | 1 location rows
+PASS | Operations | Alerts listed | 6 alerts
+PASS | Operations | Alerts show estimated impact | 
+PASS | Operations | Assign action adds tracker rows | 6 actions
+PASS | Operations | Assigned alerts disable the button | 
+PASS | Operations | Past due date flagged Overdue | 
+PASS | Operations | CSV export: actions | dashops-actions.csv: 6 rows, 8 columns
+PASS | Operations | CSV export: daily data | dashops-operations.csv: 84 rows, 17 columns
+PASS | Persistence | Actions survive refresh | 
+PASS | Persistence | Status survives refresh | 
+PASS | Persistence | Owner survives refresh | 
+PASS | Persistence | Due date survives refresh | 
+PASS | Persistence | Done status survives refresh | 
+PASS | Operations | Remove action | 
+PASS | Operations | Removed/Done alerts can be reassigned | 
+PASS | Persistence | Operations filter survives refresh | 
+PASS | Delivery | City selector works for all 6 cities | 
+PASS | Delivery | Riders input clears the bottleneck | 
+PASS | Delivery | Over-long stages fail the time budget | 
+PASS | Delivery | Zero speed handled without crash | 
+PASS | Delivery | Reset restores Bengaluru bottleneck | 
+PASS | Cross-module | Faster Mumbai riders improve Mumbai profit | −₹22.6 L → −₹19.4 L
+PASS | Delivery | CSV export: feasibility | dashops-delivery-feasibility.csv: 6 rows, 8 columns
+PASS | Profitability | CSV export: scenarios (delhi) | dashops-economics-delhi.csv: 3 rows, 13 columns
+PASS | Profitability | CSV export: scenarios (bengaluru) | dashops-economics-bengaluru.csv: 3 rows, 13 columns
+PASS | Profitability | CSV export: scenarios (hyderabad) | dashops-economics-hyderabad.csv: 3 rows, 13 columns
+PASS | Profitability | CSV export: scenarios (pune) | dashops-economics-pune.csv: 3 rows, 13 columns
+PASS | Profitability | CSV export: scenarios (kolkata) | dashops-economics-kolkata.csv: 3 rows, 13 columns
+PASS | Profitability | CSV export: scenarios (mumbai) | dashops-economics-mumbai.csv: 3 rows, 13 columns
+PASS | Profitability | Delivery cost override toggles on | 
+PASS | Profitability | Lower fixed costs make Mumbai profitable | ₹27.4 L
+PASS | Profitability | Non-positive contribution → no break-even | 
+PASS | Profitability | Sync from operations restores volume | 
+PASS | Profitability | Lever input updates label | 
+PASS | Profitability | Fix-vs-launch selectors update text | 
+PASS | Profitability | Ramp-up clamps to minimum 1 month | typed 0, saved 1
+PASS | Competitors | CSV export: comparison | dashops-competitors.csv: 5 rows, 8 columns
+PASS | Competitors | Undated/old sources flagged | 
+PASS | Decisions | CSV export: all cities | dashops-decisions.csv: 6 rows, 5 columns
+PASS | Decisions | Launch described as eligibility, not entry | 
+PASS | Settings | Confidence threshold 95% removes launch eligibility | 
+PASS | Settings | Confidence threshold 65% makes Pune eligible | 
+PASS | Settings | Critical-on-wrong-side warning | 
+PASS | Settings | KPI reset clears warning | 
+PASS | Settings | Scenario preset flows to profitability | Daily delivered orders | 283 | 246 | 123
+PASS | Settings | Sources table lists 8 sources | 
+PASS | Playbook | Blocked task cannot be marked Done | 
+PASS | Playbook | Completing Phase 1 raises readiness | 36% → 61%
+PASS | Playbook | Day-15 gate stays No-go on simulated evidence | 
+PASS | Playbook | Gate criterion requires verified confidence | 
+PASS | Playbook | Unmitigated high risk flips gate to No-go | 
+PASS | Playbook | Earlier start date marks tasks overdue | 
+PASS | Playbook | Non-eligible city shown as preview only | 
+PASS | Playbook | CSV export: tasks | dashops-playbook-kolkata.csv: 21 rows, 8 columns
+PASS | Persistence | Playbook task status survives refresh | 
+PASS | Corrections | Playbook progress is separate per city | Hyderabad=Done, Pune=Not started
+PASS | Corrections | Risk register is separate per city | Pune 6, Hyderabad 5
+PASS | Persistence | Per-city risk register survives refresh | 
+PASS | Corrections | Ranking shows demo and verified confidence separately | 
+PASS | Corrections | Simulated evidence gives 0% verified confidence | 1	Hyderabad	87/100	89%	0%	 | Strong: Growth potential (92/100), Logistics infrastructure (
+PASS | Corrections | Invalid link is flagged, not verified | 
+PASS | Corrections | Valid link + date + type marks evidence verified | 
+PASS | Corrections | Future date is rejected | 
+PASS | Corrections | Verified confidence rises with real sources | Verified confidence 100% · demo confidence 100%
+PASS | Corrections | Verified basis: Hyderabad (real sources) eligible, Pune (simulated) Hold | 
+PASS | Corrections | Day-15 gate turns Go with verified sources and Phase 1 done | 
+PASS | Corrections | Utilization changes riders needed and cost together | 80%: 52 riders ₹90; 100%: 41 riders ₹72
+PASS | Corrections | Implementation cost and timeline change the fix value | default: ₹1.09 Cr · ₹1 Cr cost: ₹33.7 L · free & immediate: ₹1.53 Cr
+PASS | Corrections | Delhi shows Dash reported, not verified | 
+PASS | Corrections | Mumbai shows Dash not confirmed | 
+PASS | Corrections | Dash Yes without verification shows as claimed | 
+PASS | Corrections | Only Yes + Verified shows as confirmed live | 
+PASS | Corrections | Overview counts confirmed Dash markets separately | 
+PASS | Corrections | Operations states Dash status per city | 
+PASS | Reset | Reset all clears actions | 
+PASS | Responsive | No page-level horizontal overflow at 390px | all pages fit (wide tables scroll inside their cards)
+PASS | Responsive | No page-level horizontal overflow at 768px | all pages fit (wide tables scroll inside their cards)
+PASS | Responsive | No page-level horizontal overflow at 1024px | all pages fit (wide tables scroll inside their cards)
+CONSOLE/PAGE ERRORS: []

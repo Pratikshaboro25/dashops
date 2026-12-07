@@ -1,0 +1,12 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html { -webkit-font-smoothing: antialiased; }
+body { @apply bg-canvas text-ink; font-feature-settings: 'tnum' 0; }
+.tabular-nums { font-variant-numeric: tabular-nums; }
+input[type='number']::-webkit-inner-spin-button { opacity: 0.4; }
+.leaflet-container { font-family: inherit; }
+/* Grid items default to min-width: auto, which lets wide tables push the page sideways.
+   With min-width: 0 the table scrolls inside its card instead. */
+.grid > * { min-width: 0; }
