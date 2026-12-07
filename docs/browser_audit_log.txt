@@ -1,5 +1,5 @@
 {
-"passed": 116,
+"passed": 121,
 "failed": 0
 }
 PASS | Navigation | Sidebar → Overview | Overview
@@ -20,6 +20,11 @@ PASS | Navigation | Overview link "Close evidence gaps" | City expansion engine
 PASS | Overview | Scatter shows city labels | 40; 55; 70; 85; 100; Opportunity score; 0; 25; 50; 75; 100; Demo confidence %; Hyderabad (87, 89%); Pune (81, 70%); Kolkata (67, 39%)
 PASS | Overview | Launch shown as eligibility for validation | 
 PASS | Overview | Quantified upside shown | 
+PASS | Overview | Decision badges stay inside their cells at 1280px | 
+PASS | Overview | Decision badges stay inside their cells at 1360px | 
+PASS | Overview | Decision badges stay inside their cells at 1536px | 
+PASS | Overview | Rider-gap cost counted once per city | 
+PASS | Operations | Breached value never displays as equal to target | 
 PASS | Market presence | All presence/status dropdowns render (incl. separate Dash status) | 36 dropdowns
 PASS | Market presence | Dropdown edit saves | 
 PASS | Market presence | Last-checked date edit saves | 

@@ -16,13 +16,15 @@ import { addDays, formatDate, formatINR, formatNum } from '@/lib/utils'
 import { useModel } from '@/store/useModel'
 import { OPS, useStore } from '@/store/useStore'
 
-/** Formats a KPI. If rounding would make a breached value look equal to its target, one more decimal is shown. */
+/** Formats a KPI value for display. */
 const fmt = (v: number | null, t: KpiTarget) => {
   if (v === null) return '—'
   const d = t.format === 'score' ? 2 : 1
   const breached = kpiStatus(v, t) !== 'ok'
-  const digits = breached && Number(v.toFixed(d)) === t.target ? d + 1 : d
-  return t.format === 'score' ? v.toFixed(digits) : `${v.toFixed(digits)}%`
+  const text = (x: number) => (t.format === 'score' ? x.toFixed(d) : `${x.toFixed(d)}%`)
+  // If rounding would make a breached value look equal to its target, say which side it is on.
+  if (breached && Number(v.toFixed(d)) === t.target) return `${t.direction === 'above' ? 'just under' : 'just over'} ${text(t.target)}`
+  return text(v)
 }
 const targetText = (t: KpiTarget) =>
   `${t.direction === 'above' ? '≥' : '≤'} ${t.format === 'score' ? t.target.toFixed(1) : `${t.target}%`}`

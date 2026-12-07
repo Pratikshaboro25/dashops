@@ -74,6 +74,18 @@ async def main():
         rec('Overview', 'Launch shown as eligibility for validation', await page.get_by_text('Eligible for launch validation').count() > 0)
         rec('Overview', 'Quantified upside shown', await page.get_by_text(re.compile(r'est\. \+₹')).count() > 0)
 
+        # Display regressions found while preparing the deck
+        for w in [1280, 1360, 1536]:
+            await page.set_viewport_size({'width': w, 'height': 900}); await page.goto(U); await page.wait_for_timeout(500)
+            overlap = await page.evaluate('''() => { const cells = [...document.querySelectorAll('main [class*="xl:grid-cols-6"] > div')];
+              return cells.some((c, i) => { const b = c.querySelector('span.rounded'); if (!b || !cells[i+1]) return false;
+                return b.getBoundingClientRect().right > cells[i+1].getBoundingClientRect().left + 1 }) }''')
+            rec('Overview', f'Decision badges stay inside their cells at {w}px', not overlap)
+        await page.set_viewport_size({'width': 1440, 'height': 900}); await page.goto(U); await page.wait_for_timeout(400)
+        rec('Overview', 'Rider-gap cost counted once per city', await page.get_by_text(re.compile(r'₹1\.8 L/mo to fix capacity')).count() == 1)
+        await page.goto(U + 'operations'); await page.wait_for_timeout(500)
+        rec('Operations', 'Breached value never displays as equal to target', await page.get_by_text('4.500').count() == 0 and await page.get_by_text(re.compile('just under 4.50')).count() > 0)
+
         # ---------- Market presence ----------
         await page.goto(U + 'markets'); await page.wait_for_timeout(500)
         selects = page.locator('table select')

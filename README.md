@@ -1,6 +1,6 @@
 # DashOps
 
-**Live app:** https://dashops-9kv7.vercel.app
+**Live app:** https://dashops-phi.vercel.app
 
 DashOps is a decision-support tool I built for the Program Manager role at COYU Dash. It looks at six cities and answers one question for each: **Scale, Fix, Launch or Hold?**
 

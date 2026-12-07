@@ -16,7 +16,7 @@
 | Corrections (`corrections.test.ts`, 21) | Evidence status rules (simulated, assumption, bad/missing link, bad/future date); simulated evidence = 0% verified; demo-basis Launch is labelled; verified basis puts seed cities on Hold; real sources make Hyderabad eligible; entry gate uses verified confidence; rider utilization at 100% matches the old formulas and scales riders, capacity and cost consistently and flows into profit; invalid utilization is safe; improvement cost and ramp; scenario multiplier applies to a delivery override; Dash states; retail vs Dash independence; per-city playbooks never share tasks, risks, start dates or gate progress |
 | Sensitivity | Confidence bar 65% → Pune eligible; score bar 90 → no launch; higher investment → payback Hold; slow riders → delivery Hold; Mumbai leaves Fix when costs and return thresholds change; cost-only weights → Kolkata ranks first |
 
-## Browser audit (`e2e/audit_e2e.py`, 116 checks)
+## Browser audit (`e2e/audit_e2e.py`, 121 checks)
 
 Clicks through every page: navigation, dropdowns, sliders, number inputs, resets, every CSV export (checked for consistent columns), action assignment, status, owner and due-date edits, persistence after refresh, playbook dependencies and gate, "Reset all", and page-level horizontal overflow at 390, 768 and 1024 px. It also records browser console errors. Twenty checks cover the review corrections: per-city playbooks and risks (incl. after refresh), demo vs verified confidence, link and date validation, verified-basis decisions, the entry gate passing only with real sources, utilization, implementation cost and timeline, and the Dash status labels. The last run's output is in `docs/browser_audit_log.txt`.
 

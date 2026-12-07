@@ -10,7 +10,7 @@ Audit date: 7 Dec 2026, updated the same evening after an independent code revie
 | TypeScript (app and config) | **0 errors** |
 | Production build | **Passes**; largest JS chunk 399 kB (114 kB gzipped) |
 | Lint (oxlint) | 0 errors, 2 non-functional warnings (see §6) |
-| Browser audit (`e2e/audit_e2e.py`) | **116 / 116 passed** on the final run (round 2 found 2 layout failures, fixed; see §4b). Log: `docs/browser_audit_log.txt` |
+| Browser audit (`e2e/audit_e2e.py`) | **121 / 121 passed** on the final run (round 2 found 2 layout failures, fixed; round 3 added 5 checks for display fixes; see §4c). Log: `docs/browser_audit_log.txt` |
 | Browser console / page errors | **None** (only blocked font and map-tile requests from the test sandbox) |
 | Source links | **8 / 8 retrievable**, content matches the claims after corrections (§5) |
 
@@ -149,6 +149,36 @@ All six are implemented, each has regression tests, and all pass.
 - **Code I didn't write:** while starting fix #1, I found `confidence.ts` and `assumptions.ts` had been changed outside my edits (at 23:24) with a partial version of it: evidence status, URL and date checks, and a `confidenceBasis` setting. I reviewed it, kept it, and built the rest of fix #1 on top.
 
 **Round 2 bugs found by the browser tests and fixed:** the new evidence-basis dropdown made the Settings page scroll sideways at 390 px (+30 px) and 1024 px (+12 px). Fixed with shorter option labels and wrapping rows. City notes in the presence table were squeezed into a narrow column; they now have a fixed width.
+
+## 4c. Round 3: live smoke test and display fixes (8 Dec 2026)
+
+**Live smoke test** of https://dashops-phi.vercel.app, run in the Claude desktop app's built-in browser (Chromium):
+
+- The live site serves the same build as the release package (identical asset file names).
+- All 10 pages load, and charts render.
+- The map shows all 6 markers, and its tiles loaded (6 of 6). This had not been possible to check before deployment.
+- The Inter font loaded.
+- Faster Mumbai riders raised Mumbai's profit from −₹22.6 L to −₹19.4 L a month.
+- A scenario preset change altered the worst case.
+- Switching the Launch rule to verified evidence moved Hyderabad to Hold.
+- An assigned action, its status and the evidence setting all survived a real page reload.
+- At a 375 px mobile viewport, all 10 pages had no sideways scroll, and the top navigation showed 10 links.
+
+The GitHub repo had 17 root items and one commit, with no `node_modules` or `dist`.
+
+**Not tested live:**
+- a real phone or Safari (only an emulated mobile viewport)
+- CSV downloads on the live site (tested on the production build locally)
+
+**Display bugs found while capturing screenshots for the deck, and fixed:**
+
+| Bug | Where | Fix | Regression check |
+|---|---|---|---|
+| The "Launch · validate" badge overlapped the next city's name at 1280–1536 px | Overview decisions strip | Badge wraps below the name when space is short | Badge bounds checked at 1280, 1360 and 1536 px. Confirmed to fail on the old build and pass on the new one |
+| Bengaluru's rider-gap cost counted twice (₹3.6 L instead of ₹1.8 L), because two alerts share one cause | Overview "Critical alerts" card | Capacity cost counted once per city | Checks the card shows ₹1.8 L |
+| Mumbai satisfaction 4.4996 displayed as "4.500 vs ≥ 4.5", which looks like it meets the target | Operations alerts | Shows "just under 4.50" when rounding would hide a breach | Checks "4.500" never appears |
+
+After the fixes: 67 / 67 unit tests, 0 type errors, the build passes, and the browser audit passed 121 / 121. Decisions are unchanged.
 
 ## 5. Source links
 

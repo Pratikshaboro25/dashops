@@ -16,7 +16,11 @@ export default function Overview() {
   const openActions = actions.filter((a) => a.status !== 'Done').length
   const quantified = model.existing.flatMap((c) => c.alerts).filter((a) => a.impact?.monthly !== null && a.impact?.monthly !== undefined)
   const upside = quantified.filter((a) => a.impact!.monthly! > 0).reduce((s, a) => s + a.impact!.monthly!, 0)
-  const fixCost = quantified.filter((a) => a.impact!.monthly! < 0).reduce((s, a) => s - a.impact!.monthly!, 0)
+  // One rider gap can trigger several alerts (on-time and 60-min SLA): count each city's capacity cost once.
+  const fixCost = model.existing.reduce(
+    (s, c) => s + Math.max(0, ...c.alerts.map((a) => -(a.impact?.monthly ?? 0))),
+    0,
+  )
 
   const profitData = model.existing.map((c) => ({ name: c.name, profit: c.economics.base.monthly.operatingProfit }))
   const scatter = model.ranked
@@ -67,7 +71,7 @@ export default function Overview() {
         <div className="grid divide-y divide-line md:grid-cols-3 md:divide-x md:divide-y-0 xl:grid-cols-6">
           {[...model.existing, ...model.ranked].map((c) => (
             <div key={c.id} className="p-4">
-              <div className="flex items-center justify-between gap-2">
+              <div className="flex flex-wrap items-center justify-between gap-2">
                 <span className="text-sm font-medium">{c.name}</span>
                 <DecisionBadge decision={c.decision.decision} />
               </div>
