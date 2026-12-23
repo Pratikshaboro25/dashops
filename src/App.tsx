@@ -10,6 +10,8 @@ const Markets = lazy(() => import('@/pages/Markets'))
 const Operations = lazy(() => import('@/pages/Operations'))
 const Overview = lazy(() => import('@/pages/Overview'))
 const Playbook = lazy(() => import('@/pages/Playbook'))
+const Risk = lazy(() => import('@/pages/Risk'))
+const Demand = lazy(() => import('@/pages/Demand'))
 const Settings = lazy(() => import('@/pages/Settings'))
 
 export default function App() {
@@ -24,6 +26,8 @@ export default function App() {
           <Route path="operations" element={<Operations />} />
           <Route path="delivery" element={<Delivery />} />
           <Route path="economics" element={<Economics />} />
+          <Route path="risk" element={<Risk />} />
+          <Route path="demand" element={<Demand />} />
           <Route path="competitors" element={<Competitors />} />
           <Route path="decisions" element={<Decisions />} />
           <Route path="playbook" element={<Playbook />} />

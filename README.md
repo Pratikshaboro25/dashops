@@ -17,6 +17,29 @@ The recommendations update as business assumptions change. A Launch recommendati
 
 > All operating data is simulated. Publicly available market information is linked to its respective sources. This is an independent portfolio project, not a COYU assignment.
 
+## AI/ML extension (branch `ai-ml-upgrade`)
+
+Two additions sit on top of the rule engine. Neither can approve a launch or get past the evidence check: a model can only make a decision more cautious, and tests enforce this.
+
+| Page | What it does | Method | Data |
+| --- | --- | --- | --- |
+| **Financial risk** | Probability that each city pays back its launch investment within 12/18/24/36 months, downside exposure, sensitivity and break-even analysis, optional risk gate | Monte Carlo simulation (10,000 seeded, correlated draws through the existing profit model), checked against an independent Python implementation | Assumptions on simulated data |
+| **Demand forecast** | 14-day daily order forecasts with P10/P50/P90, model comparison, uncertainty checks, rider-staffing simulation, live in-browser inference | Seasonal naive, moving average, ETS and LightGBM quantile regression, rolling-origin backtests, pre-registered promotion rule | Real public data: [UCI Online Retail II](https://doi.org/10.24432/C5CG6D) (UK giftware, 2009–2011, CC BY 4.0), used as a proxy, never as COYU data |
+
+**Results (held-out, reported as they came out)**
+- Demand: LightGBM had the lowest error on the untouched test period (MASE 0.725 vs 0.896 for seasonal naive, 19% better), but its P90 covered only 82.9% of days against a pre-registered 85–95%, and on peak days demand beat P90 36% of the time. By the rule written before the data was opened, it was **not promoted**; seasonal naive stays in use.
+- Financial risk (default assumptions): Hyderabad pays back within 18 months in 57.8% of draws (±0.5), Pune 43.3%, Kolkata 8.3%. Order volume is the assumption most strongly associated with the outcome.
+- Rider simulation (proxy demand shape on simulated cities, Hyderabad): staffing the typed peak every open hour never runs short but plans about 8× the rider-hours of forecast-based plans. Forecast plans miss intraday peaks: LightGBM P90 staffing cuts shortfall rider-hours by 21% versus P50 for 12% more rider cost, and the better-calibrated ETS P90 cuts them by half for 33% more.
+
+**Engineering:** 144 TypeScript tests, 102 Python tests (including leakage, reproducibility and model parity: the browser's tree evaluator matches LightGBM within 1e-9), browser checks on desktop and mobile, DuckDB analytics layer, dataset registry with licence and checksum checks, model artifacts with schema validation and safe fallback. Details: [docs/ml](docs/ml/README.md), [model card](docs/ml/MODEL_CARD_demand.md), [EDA](docs/ml/EDA.md), [Monte Carlo method](docs/ml/MONTE_CARLO.md).
+
+```bash
+npm ci && npm test && npm run build                      # app
+pip install -r ml/requirements-dev.txt && cd ml && python -m pytest
+python -m dashops_ml acquire online-retail-ii --record  # or --from-file <official zip>
+python -m dashops_ml validate-online-retail && python -m dashops_ml build-warehouse && python -m dashops_ml train-demand
+```
+
 ## Dashboard preview
 
 All figures shown are from the simulated scenario.

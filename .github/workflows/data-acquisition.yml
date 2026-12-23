@@ -1,0 +1,47 @@
+# Manual: downloads an approved dataset on a clean GitHub runner and reports its SHA-256.
+# With record=true it uploads the updated checksum lock as an artifact for review; it never commits by itself.
+name: Data acquisition
+
+on:
+  workflow_dispatch:
+    inputs:
+      dataset_id:
+        description: Registry id (must be approved with a verified licence)
+        required: true
+        default: online-retail-ii
+      record:
+        description: Record the checksum if none exists yet
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  acquire:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: ml
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version-file: .python-version
+      - run: pip install -r requirements.txt
+      - name: Acquire and verify
+        env:
+          DATASET_ID: ${{ inputs.dataset_id }}
+          RECORD: ${{ inputs.record }}
+        run: |
+          if [ "$RECORD" = "true" ]; then python -m dashops_ml acquire "$DATASET_ID" --record; else python -m dashops_ml acquire "$DATASET_ID"; fi
+          sha256sum ../data/raw/"$DATASET_ID"/* || true
+          cat datasets/checksums.lock.json
+      - name: Build the warehouse with the public data and run the public query
+        run: |
+          python -m dashops_ml build-warehouse
+          python -m dashops_ml query q05_online_retail_monthly
+      - uses: actions/upload-artifact@v4
+        with:
+          name: checksums-lock-${{ inputs.dataset_id }}
+          path: ml/datasets/checksums.lock.json

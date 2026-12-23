@@ -7,6 +7,8 @@ import {
   MapPin,
   Scale,
   Settings2,
+  ShieldAlert,
+  TrendingUp,
   Swords,
   Truck,
 } from 'lucide-react'
@@ -23,6 +25,8 @@ const NAV = [
   { to: '/operations', label: 'Operations', icon: Gauge },
   { to: '/delivery', label: 'Delivery feasibility', icon: Truck },
   { to: '/economics', label: 'Profitability', icon: IndianRupee },
+  { to: '/risk', label: 'Financial risk', icon: ShieldAlert },
+  { to: '/demand', label: 'Demand forecast', icon: TrendingUp },
   { to: '/competitors', label: 'Competitors', icon: Swords },
   { to: '/decisions', label: 'Decisions', icon: Scale },
   { to: '/playbook', label: 'Launch playbook', icon: ClipboardList },
