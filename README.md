@@ -170,7 +170,6 @@ Use `--from-file <official-zip>` for manual dataset acquisition if the original 
 - [Forecast model card](https://github.com/Pratikshaboro25/dashops/blob/main/docs/ml/MODEL_CARD_demand.md)
 - [Pre-registered evaluation methodology](https://github.com/Pratikshaboro25/dashops/blob/main/docs/ml/PREREGISTRATION.md)
 - [Monte Carlo methodology](https://github.com/Pratikshaboro25/dashops/blob/main/docs/ml/MONTE_CARLO.md)
-- [Test ledger](https://github.com/Pratikshaboro25/dashops/blob/main/docs/ml/TEST_LEDGER.md)
 - [Financial formulas](https://github.com/Pratikshaboro25/dashops/blob/main/docs/FORMULAS.md)
 - [Data dictionary](https://github.com/Pratikshaboro25/dashops/blob/main/docs/DATA_DICTIONARY.md)
 
