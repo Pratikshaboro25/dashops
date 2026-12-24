@@ -10,9 +10,9 @@ DashOps is an independent, end-to-end decision-support platform for hyperlocal f
 
 The platform models six Indian cities and produces **Scale / Fix / Launch / Hold** recommendations through transparent decision rules. Launch means eligibility for validation, not permission to enter a market.
 
-[Full implementation](https://github.com/Pratikshaboro25/dashops/tree/ai-ml-upgrade) · [Live dashboard (original version)](https://dashops-phi.vercel.app) · [Passing CI run](https://github.com/Pratikshaboro25/dashops/actions/runs/51266967717)
+**[Live dashboard](https://dashops-phi.vercel.app)** · [Demand forecasting](https://dashops-phi.vercel.app/#/demand) · [Financial risk](https://dashops-phi.vercel.app/#/risk) · [Passing CI run](https://github.com/Pratikshaboro25/dashops/actions/runs/51514476612)
 
-The predictive modules are available in the full implementation; production deployment is pending.
+The predictive modules are deployed and available on the public dashboard.
 
 ## Project at a glance
 
@@ -32,13 +32,13 @@ The predictive modules are available in the full implementation; production depl
 
 Daily demand, held-out forecasting results, prediction intervals, simulated rider-capacity trade-offs and interactive model inference.
 
-![Demand forecasting dashboard](https://raw.githubusercontent.com/Pratikshaboro25/dashops/ai-ml-upgrade/docs/ml/screens/demand-desktop.png)
+![Demand forecasting dashboard](https://raw.githubusercontent.com/Pratikshaboro25/dashops/main/docs/ml/screens/demand-desktop.png)
 
 ### Financial risk and expansion viability
 
 Probabilistic payback, sensitivity analysis, scenario comparison and the optional financial-risk gate.
 
-![Financial risk dashboard](https://raw.githubusercontent.com/Pratikshaboro25/dashops/ai-ml-upgrade/docs/ml/screens/risk-gate-default-60.png)
+![Financial risk dashboard](https://raw.githubusercontent.com/Pratikshaboro25/dashops/main/docs/ml/screens/risk-gate-default-60.png)
 
 ### Executive overview
 
@@ -64,7 +64,7 @@ Probabilistic payback, sensitivity analysis, scenario comparison and the optiona
 
 | Demand forecast | Financial risk controls |
 |:---:|:---:|
-| <img src="https://raw.githubusercontent.com/Pratikshaboro25/dashops/ai-ml-upgrade/docs/ml/screens/demand-mobile.png" alt="Mobile demand forecast" width="240"> | <img src="https://raw.githubusercontent.com/Pratikshaboro25/dashops/ai-ml-upgrade/docs/ml/screens/risk-mobile-controls.png" alt="Mobile financial risk controls" width="240"> |
+| <img src="https://raw.githubusercontent.com/Pratikshaboro25/dashops/main/docs/ml/screens/demand-mobile.png" alt="Mobile demand forecast" width="240"> | <img src="https://raw.githubusercontent.com/Pratikshaboro25/dashops/main/docs/ml/screens/risk-mobile-controls.png" alt="Mobile financial risk controls" width="240"> |
 
 ## Platform modules
 
@@ -138,7 +138,7 @@ flowchart TD
 Requires Node.js 22 for the documented CI environment and a Python version matching `.python-version`.
 
 ```bash
-git clone -b ai-ml-upgrade https://github.com/Pratikshaboro25/dashops.git
+git clone https://github.com/Pratikshaboro25/dashops.git
 cd dashops
 npm ci
 npm run dev
@@ -164,15 +164,15 @@ Use `--from-file <official-zip>` for manual dataset acquisition if the original 
 
 ## Technical documentation
 
-- [ML overview](https://github.com/Pratikshaboro25/dashops/blob/ai-ml-upgrade/docs/ml/README.md)
-- [Data quality and EDA](https://github.com/Pratikshaboro25/dashops/blob/ai-ml-upgrade/docs/ml/EDA.md)
-- [Dataset registry](https://github.com/Pratikshaboro25/dashops/blob/ai-ml-upgrade/docs/ml/DATASETS.md)
-- [Forecast model card](https://github.com/Pratikshaboro25/dashops/blob/ai-ml-upgrade/docs/ml/MODEL_CARD_demand.md)
-- [Pre-registered evaluation methodology](https://github.com/Pratikshaboro25/dashops/blob/ai-ml-upgrade/docs/ml/PREREGISTRATION.md)
-- [Monte Carlo methodology](https://github.com/Pratikshaboro25/dashops/blob/ai-ml-upgrade/docs/ml/MONTE_CARLO.md)
-- [Test ledger](https://github.com/Pratikshaboro25/dashops/blob/ai-ml-upgrade/docs/ml/TEST_LEDGER.md)
-- [Financial formulas](https://github.com/Pratikshaboro25/dashops/blob/ai-ml-upgrade/docs/FORMULAS.md)
-- [Data dictionary](https://github.com/Pratikshaboro25/dashops/blob/ai-ml-upgrade/docs/DATA_DICTIONARY.md)
+- [ML overview](https://github.com/Pratikshaboro25/dashops/blob/main/docs/ml/README.md)
+- [Data quality and EDA](https://github.com/Pratikshaboro25/dashops/blob/main/docs/ml/EDA.md)
+- [Dataset registry](https://github.com/Pratikshaboro25/dashops/blob/main/docs/ml/DATASETS.md)
+- [Forecast model card](https://github.com/Pratikshaboro25/dashops/blob/main/docs/ml/MODEL_CARD_demand.md)
+- [Pre-registered evaluation methodology](https://github.com/Pratikshaboro25/dashops/blob/main/docs/ml/PREREGISTRATION.md)
+- [Monte Carlo methodology](https://github.com/Pratikshaboro25/dashops/blob/main/docs/ml/MONTE_CARLO.md)
+- [Test ledger](https://github.com/Pratikshaboro25/dashops/blob/main/docs/ml/TEST_LEDGER.md)
+- [Financial formulas](https://github.com/Pratikshaboro25/dashops/blob/main/docs/FORMULAS.md)
+- [Data dictionary](https://github.com/Pratikshaboro25/dashops/blob/main/docs/DATA_DICTIONARY.md)
 
 ## Author
 
