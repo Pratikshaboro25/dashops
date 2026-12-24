@@ -1,0 +1,18 @@
+{
+  "algorithm": "sha256",
+  "note": "A null value means the file has not yet been downloaded on a trusted machine. Record it with `python -m dashops_ml acquire <id> --record`, then commit this file. After that, every download must match.",
+  "files": {
+    "online-retail-ii/online_retail_ii.zip": "572e36277c2390fbfde10664750731e0a86f55e33470d91919085f0408e67bfb",
+    "dashops-synthetic/daily_ops.csv": "fe619ed28c631a9b783893233fb6175cd54171cc294e8591ba5a54df4aae5c6b",
+    "dashops-synthetic/cities.csv": "f8aaef77bbb190c229a68b6b4ec9637d39fbc6a0bba1312debffb3c5757d4011",
+    "dashops-synthetic/reference_kpis_30d.json": "d746a264fbbd1d6b69c85ff2c7cca55c80b51eefcbb29038703dd7b9e9188350"
+  },
+  "provenance": {
+    "online-retail-ii/online_retail_ii.zip": {
+      "source": "manual (user downloaded from the official source)",
+      "official_url": "https://archive.ics.uci.edu/static/public/502/online+retail+ii.zip",
+      "acquired_at": "2026-12-23T06:06:45Z",
+      "size_bytes": 45622418
+    }
+  }
+}

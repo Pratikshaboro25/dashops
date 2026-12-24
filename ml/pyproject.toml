@@ -1,0 +1,26 @@
+[project]
+name = "dashops-ml"
+version = "0.1.0"
+description = "ML and analytics pipeline for the DashOps portfolio project"
+requires-python = ">=3.12,<3.14"
+
+[tool.setuptools]
+packages = ["dashops_ml"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+pythonpath = ["."]
+markers = ["network: needs internet access to a dataset host (skipped by default)"]
+
+[tool.ruff]
+line-length = 150
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "S"]
+ignore = ["S101"]
+
+[tool.ruff.lint.per-file-ignores]
+"dashops_ml/forecast.py" = ["E501"]
+"tests/test_forecast.py" = ["E501"]

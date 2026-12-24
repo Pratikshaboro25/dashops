@@ -1,0 +1,43 @@
+{
+  "as_of": "2026-12-07",
+  "window_days": 30,
+  "note": "Computed by src/lib (totals, lastNDays). The DuckDB view v_city_kpis_30d must match these.",
+  "cities": {
+    "delhi": {
+      "days": 30,
+      "orders": 18976,
+      "fulfilled": 18555,
+      "returns": 2409,
+      "revenue": 65283660,
+      "daily_orders": 619,
+      "return_rate": 0.12983023443815683,
+      "aov": 3440.3277824620573,
+      "on_time_rate": 0.9679331716518459,
+      "dash_sla_rate": 0.9633512983831455
+    },
+    "mumbai": {
+      "days": 30,
+      "orders": 7612,
+      "fulfilled": 7393,
+      "returns": 1583,
+      "revenue": 27390422,
+      "daily_orders": 246,
+      "return_rate": 0.21412146625185988,
+      "aov": 3598.3213347346295,
+      "on_time_rate": 0.9522521303936156,
+      "dash_sla_rate": 0.955249569707401
+    },
+    "bengaluru": {
+      "days": 30,
+      "orders": 17038,
+      "fulfilled": 16571,
+      "returns": 2387,
+      "revenue": 56295580,
+      "daily_orders": 552,
+      "return_rate": 0.1440468287972965,
+      "aov": 3304.119028054936,
+      "on_time_rate": 0.9086959145495143,
+      "dash_sla_rate": 0.8753565942506034
+    }
+  }
+}

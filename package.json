@@ -9,7 +9,11 @@
     "lint": "oxlint",
     "preview": "vite preview",
     "test": "vitest run",
-    "typecheck": "tsc -b"
+    "typecheck": "tsc -b",
+    "export:synthetic": "tsx --tsconfig tsconfig.app.json scripts/export-synthetic.ts",
+    "test:ml": "cd ml && python -m pytest",
+    "bench:risk": "tsx --tsconfig tsconfig.app.json scripts/bench-risk.ts",
+    "export:risk-reference": "tsx --tsconfig tsconfig.app.json scripts/export-risk-reference.ts"
   },
   "dependencies": {
     "@radix-ui/react-slider": "^1.6.3",
@@ -33,9 +37,11 @@
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.3.0",
     "autoprefixer": "^10.7.1",
+    "fast-check": "5.0.1",
     "oxlint": "^1.94.0",
     "postcss": "^8.5.34",
     "tailwindcss": "^3.4.19",
+    "tsx": "4.23.16",
     "typescript": "~7.0.2",
     "vite": "^8.4.0",
     "vitest": "^5.1.2"

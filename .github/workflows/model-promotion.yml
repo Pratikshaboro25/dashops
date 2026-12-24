@@ -1,0 +1,27 @@
+# Model-promotion gate, separate from CI. A failing gate means "keep the baseline"; it never blocks the app build.
+name: Model promotion
+
+on:
+  workflow_dispatch:
+    inputs:
+      report:
+        description: Path to the evaluation report JSON (e.g. ml/reports/demand-forecast/0.1.0/evaluation.json)
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version-file: .python-version
+      - run: pip install -r ml/requirements.txt
+      - name: Apply the pre-registered promotion criteria
+        working-directory: ml
+        env:
+          REPORT: ${{ inputs.report }}
+        run: python -m dashops_ml promote-check "../$REPORT"

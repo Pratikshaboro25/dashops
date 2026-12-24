@@ -1,0 +1,59 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Pratikshaboro25/dashops/ml/schemas/model_artifact.schema.json",
+  "title": "DashOps model artifact",
+  "description": "Contract for every model output the app reads. Enforced in Python (jsonschema) and TypeScript (src/ml/artifact.ts).",
+  "type": "object",
+  "required": ["schema_version", "model_id", "model_version", "method_type", "status", "created_at", "valid_until",
+    "training_data", "code_commit", "random_seed", "model_card", "evaluation_report", "output"],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": { "const": "1.0" },
+    "model_id": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+    "model_version": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$" },
+    "method_type": { "enum": ["ml", "statistical-simulation", "optimisation", "deterministic-rule", "generative-ai"] },
+    "status": { "enum": ["candidate", "promoted", "rejected"] },
+    "created_at": { "type": "string", "format": "date-time" },
+    "valid_until": { "type": "string", "format": "date" },
+    "training_data": {
+      "type": "array", "minItems": 1,
+      "items": {
+        "type": "object", "required": ["dataset_id", "data_label", "sha256"], "additionalProperties": false,
+        "properties": {
+          "dataset_id": { "type": "string" },
+          "data_label": { "enum": ["public", "public-proxy", "synthetic", "assumption"] },
+          "sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" }
+        }
+      }
+    },
+    "code_commit": { "type": "string", "minLength": 7 },
+    "random_seed": { "type": "integer" },
+    "model_card": { "type": "string" },
+    "evaluation_report": { "type": "string" },
+    "output": {
+      "type": "object", "required": ["kind", "unit"], "additionalProperties": false,
+      "properties": {
+        "kind": { "enum": ["probability", "count", "rate", "currency", "minutes"] },
+        "unit": { "type": "string", "minLength": 1 }
+      }
+    },
+    "feature_stats": {
+      "type": "array",
+      "items": {
+        "type": "object", "required": ["name", "min", "max", "required"], "additionalProperties": false,
+        "properties": {
+          "name": { "type": "string" }, "min": { "type": "number" }, "max": { "type": "number" }, "required": { "type": "boolean" }
+        }
+      }
+    },
+    "predictions": {
+      "type": "array",
+      "items": {
+        "type": "object", "required": ["key", "value"], "additionalProperties": false,
+        "properties": {
+          "key": { "type": "string" }, "value": { "type": "number" }, "lower": { "type": "number" }, "upper": { "type": "number" }
+        }
+      }
+    }
+  }
+}

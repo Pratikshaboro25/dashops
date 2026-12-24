@@ -23,3 +23,30 @@ dist-ssr
 *.sln
 *.sw?
 e2e/screens/
+
+# ---- AI/ML upgrade ----
+# Raw and intermediate data are downloaded and checksum-verified, never committed
+data/raw/
+data/interim/
+data/warehouse/
+*.duckdb
+*.duckdb.wal
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+# Local model outputs (only promoted, reviewed artifacts under public/models/ are committed)
+ml/outputs/
+# Credentials and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+kaggle.json
+credentials*.json
+service-account*.json

@@ -8,7 +8,7 @@ res=[]
 def rec(c, ok, d=''): res.append((c, bool(ok), d))
 async def main():
     async with async_playwright() as p:
-        b = await p.chromium.launch(args=['--no-sandbox'])
+        b = await p.chromium.launch(executable_path=(sys.argv[2] if len(sys.argv) > 2 else None), args=['--no-sandbox'])
         errs=[]
         # 1. Deep links load directly in a fresh browser and survive reload
         ctx = await b.new_context(viewport={'width':1440,'height':900})
@@ -48,7 +48,7 @@ async def main():
         # 6. Mobile viewport
         ctx5 = await b.new_context(viewport={'width':390,'height':844}, is_mobile=True, has_touch=True); pg5 = await ctx5.new_page()
         await pg5.goto(U); await pg5.wait_for_timeout(800)
-        rec('Mobile nav visible', await pg5.locator('header nav a').count() == 10)
+        rec('Mobile nav visible', await pg5.locator('header nav a').count() == 12)  # 12 since Phase 2 added Demand forecast (Phase 1 added Financial risk)
         over = await pg5.evaluate('document.documentElement.scrollWidth - innerWidth')
         rec('No sideways scroll on mobile overview', over <= 1, f'{over}px')
         await b.close()
