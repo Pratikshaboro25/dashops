@@ -1,104 +1,111 @@
 # DashOps
 
-**City Expansion & Operations Intelligence for Hyperlocal Fashion Commerce**
+**Predictive Commerce & Operations Intelligence**
 
-**Live Dashboard:** https://dashops-phi.vercel.app
+DashOps is an independent, end-to-end decision-support platform for hyperlocal fashion commerce. It combines product strategy, operational analytics, financial modelling and machine learning to answer three questions:
 
-I built DashOps to explore two business problems that interested me while learning about COYU Dash: how to improve operations in existing markets and how to identify the next city for expansion.
+- Which markets should scale, improve operations or remain on hold?
+- How do demand uncertainty and unit economics affect expansion viability?
+- How much delivery capacity should be planned, and what is the cost of under- or over-staffing?
 
-Having co-founded BulkEase and worked in e-commerce operations at LittleBox India, I wanted to understand how similar operational and expansion decisions could be approached at a larger scale.
+The platform models six Indian cities and produces **Scale / Fix / Launch / Hold** recommendations through transparent decision rules. Launch means eligibility for validation, not permission to enter a market.
 
-DashOps evaluates six cities and recommends one of four actions: **Scale, Fix, Launch or Hold**.
+## Explore the project
 
-- **Existing markets** (Delhi NCR, Mumbai and Bengaluru) are evaluated on operational performance and profitability.
-- **Expansion candidates** (Hyderabad, Pune and Kolkata) are evaluated on evidence quality, market opportunity, unit economics and delivery feasibility.
+- **[AI/ML implementation and technical documentation](https://github.com/Pratikshaboro25/dashops/tree/ai-ml-upgrade)** — complete predictive dashboard, models, evaluation and reproducible pipeline described below.
+- [Live dashboard](https://dashops-phi.vercel.app) — original decision-support version; the predictive modules are not yet deployed to production.
+- [AI/ML CI run](https://github.com/Pratikshaboro25/dashops/actions/runs/51266967717) — successful on the imported implementation.
 
-The recommendations update as business assumptions change. A Launch recommendation indicates eligibility for further validation, not immediate market entry.
+## Project at a glance
 
-> All operating data is simulated. Publicly available market information is linked to its respective sources. This is an independent portfolio project, not a COYU assignment.
-
-## Dashboard preview
-
-All figures shown are from the simulated scenario.
-
-### Executive overview
-
-<img width="2880" height="2212" alt="executive-overview" src="https://github.com/user-attachments/assets/52ebb09f-1140-439c-adb7-0e6cb6eb37db" />
-
-
-*Where should leadership focus this week? One view of every city's decision (Scale, Fix, Launch or Hold), network profit, open critical alerts and which candidate is ready for validation.*
-
-### City expansion tracker
-
-<img width="2880" height="1520" alt="city-expansion" src="https://github.com/user-attachments/assets/b2e1de30-aae9-4f01-bad4-c86305e7086f" />
-
-
-*Which city should we open next? Candidates are ranked on a weighted opportunity score, and each score is checked against how much reliable evidence supports it. A high score on weak evidence is held back, not launched.*
-
-### Operations dashboard
-
-<img width="2880" height="2130" alt="operations-dashboard" src="https://github.com/user-attachments/assets/1de63114-51ea-4bfa-a836-76abe23717ea" />
-
-
-*What needs fixing in the cities we already run? Daily KPIs against target, with each breach turned into an alert that shows the likely cause, a suggested owner and the estimated monthly impact of fixing it.*
-
-### Unit economics
-
-<img width="2880" height="3592" alt="unit-economics" src="https://github.com/user-attachments/assets/68f8ff31-af2e-4cdb-8478-e355a0e61e24" />
-
-
-*Is a city worth fixing, and does fixing it beat launching somewhere new? Per-order and monthly profit under best, base and worst cases, the gain from each improvement lever, and a side-by-side of fixing Mumbai against launching Hyderabad over 12 and 36 months.*
-
-### 90-day execution plan
-
-
-<img width="2880" height="1900" alt="90-day-plan" src="https://github.com/user-attachments/assets/9432a8e1-573e-4255-823f-9f4b46625fa0" />
-
-
-*How would a launch actually run? A validation-first plan with owners, dependencies and a day-15 go/no-go gate, so the company commits to a city only after the market has been tested.*
-
-## What's in it
-
-| Page | Purpose |
+| Area | Implementation |
 |---|---|
-| Overview | Decision for every city, network profit, critical alerts, opportunity vs evidence chart |
-| Market presence | Retail presence and 60-min Dash delivery, each with its own verification status and sources |
-| City expansion | Weighted opportunity score, demo vs verified evidence confidence, risks, map |
-| Operations | KPIs, fashion metrics (size availability, try-at-home conversion, returns vs exchanges, SLA), alerts with likely causes, estimated impact and an action tracker |
-| Delivery feasibility | Whether a city can keep the 60-minute promise at peak, and the cost per delivery |
-| Profitability | Unit economics, best/base/worst cases, break-even vs investment payback, fix-vs-launch comparison |
-| Competitors | COYU Dash, Myntra M-Now, Snitch, NEWME Zip and Quickeee, from public sources |
-| Decisions | The checks behind every decision and the order they're applied in |
-| Launch playbook | A 90-day validation-first plan per candidate city, with owners, dependencies, risks and a go/no-go gate |
-| Targets & data | KPI targets, thresholds, scenario presets and all sources |
+| Product intelligence | City opportunity scoring, evidence-confidence gates, action tracking and a 90-day launch playbook |
+| Financial risk | 10,000 seeded Monte Carlo draws per city, payback probabilities, downside exposure and sensitivity |
+| Data engineering | 1,067,371 public retail transaction records ingested into DuckDB, 11 analytical SQL queries |
+| Machine learning | LightGBM quantile regression, seasonal-naive, moving-average and ETS benchmarks |
+| Evaluation | Six rolling-origin validation folds, untouched 70-day test period, leakage and calibration checks |
+| Inference | Trained tree models evaluated interactively in the browser; Python–TypeScript prediction parity within 1e-9 |
+| Engineering | 144 TypeScript tests, 102 Python tests and 54 browser checks reported by the local development suite |
 
-The modules share one calculation model (`src/lib/model.ts`). For example, a slower rider speed raises the cost per delivery, which lowers profit, which can change a decision.
+## Platform modules
 
-## Run it locally
+| Module | Decision supported |
+|---|---|
+| Executive overview | Prioritise cities, operational alerts and validation opportunities |
+| City expansion | Compare market opportunity against evidence quality |
+| Operations | Track SLA, returns, availability, conversion and unit-level KPIs |
+| Delivery feasibility | Estimate peak capacity and delivery costs |
+| Profitability | Evaluate contribution margin, break-even, payback and scenario trade-offs |
+| Financial risk | Understand probabilistic outcomes rather than relying on one base case |
+| Demand forecast | Compare forecasts, uncertainty and staffing strategies |
+| Market and competitor research | Review publicly sourced market evidence |
+| Decision engine | Explain recommendations and blocking conditions |
+| Launch playbook | Organise the 90-day validation plan and day-15 go/no-go checkpoint |
+| Targets and data | Manage assumptions, thresholds and scenario presets |
 
-Requires Node 20.19 or later.
+## Machine learning results
 
-```bash
-npm install
-npm run dev      # open http://localhost:5173
-npm test         # 67 automated tests
-npm run build    # production build in dist/
+The forecasting target is daily distinct non-cancelled invoices with at least one positive-quantity product line. The evaluation uses real historical UK giftware retail transactions from [UCI Online Retail II](https://doi.org/10.24432/C5CG6D), licensed CC BY 4.0.
+
+### Held-out evaluation (Oct–Dec 2011)
+
+| Model | MAE | RMSE | WAPE | MASE |
+|---|---:|---:|---:|---:|
+| Seasonal naive (selected baseline) | 14.74 | 20.63 | 17.8% | 0.896 |
+| 28-day moving average | 36.52 | 42.25 | 44.1% | 2.220 |
+| ETS | 16.84 | 20.95 | 20.3% | 1.024 |
+| LightGBM P50 (candidate) | **11.92** | **17.41** | **14.4%** | **0.725** |
+
+LightGBM reduced held-out MASE by **19.1%** relative to the seasonal-naive baseline. However, P90 coverage was 82.9%, below the pre-registered 85–95% target, and 36% of peak days exceeded the P90 forecast. Therefore, the model was **not promoted**. Seasonal naive remains the selected forecast; the trained candidate is available for interactive inference and comparison.
+
+This is a deliberate model governance decision: predictive accuracy alone is not sufficient for capacity planning.
+
+## Financial and operational modelling
+
+- **Monte Carlo:** correlated draws, explicit assumption distributions, unconditional payback probabilities, sampling error and downside analysis.
+- **Risk gate:** optional and disabled by default; it can add a Hold, but cannot bypass missing evidence or approve market entry.
+- **Staffing simulation:** in the Hyderabad scenario, switching from LightGBM P50 to P90 staffing reduced simulated shortfall rider-hours by 21% for 12% more staffing cost. This is a proxy-data simulation, not a realised operational improvement.
+- **Sensitivity:** order volume is the strongest individual association with the modelled financial outcome. Association is not causation.
+
+## Architecture
+
+```mermaid
+flowchart TD
+    A[Public retail dataset] --> B[Validation and DuckDB]
+    B --> C[Time-series features]
+    C --> D[Forecast training and backtesting]
+    D --> E[Calibration and model promotion gate]
+    E --> F[Versioned model artifacts]
+    F --> G[Browser inference and capacity simulation]
+    H[City operating assumptions] --> I[Unit economics and Monte Carlo]
+    G --> J[Evidence-gated decision engine]
+    I --> J
+    J --> K[Interactive dashboard]
 ```
 
-Inputs you change are saved in your browser (localStorage). "Reset all data" in the sidebar restores the original data.
+**Stack:** React, TypeScript, Vite, Python, DuckDB, SQL, LightGBM, Vitest, pytest and GitHub Actions.
 
-## Documentation
+## Data provenance and limitations
 
-- [Formulas](docs/FORMULAS.md): every calculation and why it works that way
-- [Data dictionary](docs/DATA_DICTIONARY.md)
-- [Test cases](docs/TEST_CASES.md) and [audit report](docs/AUDIT_REPORT.md)
-- [Deployment](docs/DEPLOYMENT.md) and [smoke test checklist](docs/SMOKE_TEST.md)
+- Real public data supports forecasting evaluation, not city-level operating claims. The UK giftware data is a historical proxy, not Indian quick-commerce or fashion demand.
+- City operations, costs, financial outcomes and staffing scenarios are simulated or assumption-driven.
+- Forecast uncertainty and Monte Carlo sampling error do not measure all real-world business uncertainty.
+- Model signals cannot override mandatory evidence and business constraints.
+- No private company data or actual business performance is claimed.
+- Raw data is excluded from Git; acquisition, checksums and validation are documented.
 
-## Limitations
+## Run the full implementation locally
 
-- **Simulated data.** All operations data and city indicators are simulated, and the city profiles were calibrated so the scenario exercises every decision path. The six decisions show how the method works; they are not real recommendations for COYU. Verified evidence confidence stays at 0% until real sources are added.
-- **Source checks.** The app checks that a source link is well-formed, not that the page supports the value.
-- **Demo setup.** The date is fixed at 7 Dec 2026, and saved changes stay in one browser. The map and font load from external services; if those are blocked, the map is blank and everything else still works.
+```bash
+git clone -b ai-ml-upgrade https://github.com/Pratikshaboro25/dashops.git
+cd dashops
+npm ci
+npm run dev
+```
 
----
-Built by [Pratiksha Boro](https://github.com/Pratikshaboro25)
+See the [AI/ML branch README](https://github.com/Pratikshaboro25/dashops/blob/ai-ml-upgrade/README.md) for full training, evaluation, testing and documentation instructions.
+
+## Author
+
+Built by [Pratiksha Boro](https://github.com/Pratikshaboro25).
